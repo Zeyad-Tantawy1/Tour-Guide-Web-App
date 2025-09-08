@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include('../../partials/head') %>
+  <body class="bg-gray">
+    <form class="dark mb-3 px-5" action= return validateNewClient() id="clientForm">
+      <div class="mb-3 px-5 pt-5">
+        <label for="name" class="form-label">Client Name</label>
+        <input type="text" class="form-control" id="name" required />
+      </div>
+      <div class="mb-3 px-5">
+        <label for="clientmail" class="form-label">Email</label>
+        <input type="email" class="form-control" id="clientmail" required />
+      </div>
+      <div class="mb-3 px-5">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" class="form-control" id="password" required />
+      </div>
+
+      <div class="mb-3 px-5">
+        <label for="phone" class="form-label"> Phone Number</label>
+        <input type="text" class="form-control" id="phone" required />
+      </div>
+      <div class="mb-3 px-5">
+        <label for="Country" class="form-label">Country</label>
+        <input type="text" class="form-control" id="Country" required />
+      </div>
+     
+      <button type="submit" class="btn px-5 py-2 mx-5 my-2 btn-primary" value="Submit">
+        Submit
+      </button>
+    </form>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+
+
+    <script  src="/js/admin_js/editclient.js"></script>
+  </body>
+</html>

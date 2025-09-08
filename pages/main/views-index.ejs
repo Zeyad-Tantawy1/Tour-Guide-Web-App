@@ -1,0 +1,187 @@
+
+<%# this page has access to the packs object %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Booking</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        main {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .tour-details, .booking-form {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .tour-details {
+            width: 60%;
+        }
+
+        .tour-image {
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        .booking-form {
+            width: 35%;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #007BFF;
+            color: #fff;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+  
+
+  <script async defer src="https://maps.googleapis.com/maps/api/js?key=<%= process.env.MAPS %>&callback=initMap"></script>
+
+
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Daily Egypt Tours</h1>
+        </header>
+        <main>
+            <section class="Tour details">
+                <img src="https://i0.wp.com/www.touristegypt.com/wp-content/uploads/2023/03/cairo-skyline-scaled-e1678624955553.jpg?resize=1990%2C800&ssl=1" alt="Cairo Tours" class="tour-image">
+                <h2><%= packs.name %></h2>
+                <p><strong>Location:</strong> <%= packs.location %></p>
+                <p><strong>Price:</strong> <%= packs.price %> per person</p>
+                <p><strong>Capacity:</strong> <%= packs.capacity %> people</p> <%# add capacity to schema and form %>
+                <p class="description"><%= packs.description %></p>
+<%# time to render a map %>
+<%# need to write the js here cuz ejs sucks %>
+
+<% if (packs) { %>
+ 
+<span id="lat" style="display: none;"><%= packs.lat %></span>
+<span id="lng" style="display: none;"><%= packs.lng %></span>
+
+<% } %>
+
+
+
+
+
+
+<div id="map" style="height: 400px;"></div>
+
+
+
+
+
+            </section>
+            <section class="booking-form">
+                <h3>Book Now</h3>
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" name="fullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="guests">Guests</label>
+                        <input type="number" id="guests" name="guests" required>
+                    </div>
+                    <button type="submit">Submit</button>
+                </form>
+            </section>
+        </main>
+        <footer>
+            <p>&copy; 2024 EgyptExploreHub</p>
+        </footer>
+    </div>
+    <script>
+        document.getElementById('bookingForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                phone: document.getElementById('phone').value,
+                date: document.getElementById('date').value,
+                guests: document.getElementById('guests').value
+            };
+
+            fetch('/bookings', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert('Booking successful');
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Booking failed');
+            });
+        });
+    </script>
+
+
+
+<script src="/js/main/map.js"></script>
+</body>
+</html>

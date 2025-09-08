@@ -1,0 +1,39 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking form</title>
+<link rel="stylesheet" href="/css/main/bookingform.css">
+<link rel="stylesheet" href="/css/main/footer.css">
+
+ </head>
+<body> 
+<div class="container">
+    <h2>Book Your Trip</h2>
+    <form id="booking-form">
+      <div class="form-group">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+      <div class="form-group">
+        <label for="date">Trip Date:</label>
+        <input type="date" id="date" name="date" required>
+      </div>
+      <input type="submit" value="Submit">
+    </form>
+    <div id="error-message" class="error-message"></div>
+    <div class="form-group">
+      <label for="date">Trip Date:</label>
+      <input type="date" id="date" name="date" required min="2024-05-10" max="2024-12-31">
+  </div>
+  
+  </div>
+
+ <%- include('partials/footer') %>
+  <script src="/js/main/bookingform.js"></script>
+ 
+</body>

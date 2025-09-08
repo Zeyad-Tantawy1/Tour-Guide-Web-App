@@ -1,0 +1,103 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css" />
+<!-- <link rel="stylesheet" href="/public/css/main/accMenu.css"> -->
+<link rel="stylesheet" href="/public/css/main/style.css">
+<header class="header" data-header>
+
+  <div class="overlay" data-overlay></div>
+
+  <div class="header-bottom">
+      <div class="container">
+          <nav class="navbar nav-fixed" data-navbar>
+              <div class="navbar-top">
+                  <a href="#" class="logo">
+                      <img src="/assets/images/logo-blue.svg" alt="Tourly logo">
+                  </a>
+                  <button class="nav-close-btn" aria-label="Close Menu" data-nav-close-btn>
+                      <ion-icon name="close-outline"></ion-icon>
+                  </button>
+              </div>
+
+              <ul class="navbar-list">
+                  <li><a href="/" class="navbar-link" data-nav-link>Home</a></li>
+                  <li><a href="/#about" class="navbar-link" data-nav-link>About Us</a></li>
+                  <li><a href="/#daily-tours" class="navbar-link" data-nav-link>Hot Deals</a></li>
+                  <li><a href="/#packages" class="navbar-link" data-nav-link>Packages</a></li>
+                  <li><a href="/#hotdeals" class="navbar-link" data-nav-link>Hot Deals</a></li>
+                  <li><a href="/pages/main/contactus.ejs" class="navbar-link" data-nav-link>Contact Us</a></li>
+              </ul>
+          </nav>
+
+          <% if (user) { %>
+              
+              <script>
+                  document.addEventListener('DOMContentLoaded', function () {
+        let profileDropdownList = document.querySelector(".profile-dropdown-list");
+        let btn = document.querySelector(".profile-dropdown-btn");
+
+        btn.addEventListener("click", function () {
+            profileDropdownList.classList.toggle("active");
+        });
+
+        window.addEventListener("click", function (e) {
+            if (!btn.contains(e.target)) {
+                profileDropdownList.classList.remove("active");
+            }
+        }); 
+    });
+              </script>
+              <!-- <script src="/public/js/main/profile.js"></script> -->
+
+              <nav class="navbar">
+                  <div class="profile-dropdown">
+                      <div onclick="toggle()" class="profile-dropdown-btn">
+                          <div class="profile-img">
+                              <i class="fa-solid fa-circle"></i>
+                          </div>
+                          <span>
+                            <%= user.fullname %>
+                              <i class="fa-solid fa-angle-down"></i>
+                          </span>
+                      </div>
+                      <ul class="profile-dropdown-list">
+                          <li class="profile-dropdown-list-item">
+                       
+                              <a href="profile">
+                                  <i class="fa-regular fa-user"></i>
+                                   Profile
+                              </a>
+                          </li>
+                        
+                          <li class="profile-dropdown-list-item">
+                              <a href="History">
+                                  <i class="fa-solid fa-chart-line"></i>
+                                  History
+                              </a>
+                          </li>
+                <% if (user.category === "Admin") { %>
+                    <li class="profile-dropdown-list-item">
+                        <a href="/admin">
+                            <i class="fa fa-lock" aria-hidden="true"></i>
+                           Admin
+                        </a>
+                    </li>
+                <% } %>
+                         
+                          <hr />
+                          <li class="profile-dropdown-list-item">
+                              <a href="logout">
+                                  <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                                  Log out
+                              </a>
+                          </li>
+                      </ul>
+                  </div>
+              </nav>
+
+            
+          <% } else { %>
+              <button class="navLog"><a href="register" class="btn btn-primary">Login</a></button>
+              <button class="navLog"><a href="signup" class="btn btn-primary">Signup</a></button>
+          <% } %>
+      </div>
+  </div>
+</header>

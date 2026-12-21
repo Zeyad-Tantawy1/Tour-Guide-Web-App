@@ -5,6 +5,7 @@ const {authMiddleware } = require("../controllers/middleware/authMiddleware");
 const Packagecontrol = require('../controllers/packages')
 const homeController = require('../controllers/homeController')
 const userController = require('../controllers/userController')
+const { Booking } = require('../models/bookings')
 //home page
 mainRouter.get("/", homeController.index_get);
 
@@ -42,6 +43,7 @@ mainRouter.get("/profile",authMiddleware,(req, res) => {
 
 
 mainRouter.post('/profile-route',authMiddleware ,  userController.postEditUser);
+mainRouter.post('/changePass', authMiddleware, userController.postChangePassword);
 
 
 

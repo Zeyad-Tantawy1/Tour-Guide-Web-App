@@ -33,7 +33,8 @@ mongoose.connect(url)
 //routes
 
 
-app.get('*',checkUser)
+// load the logged-in user for every request (GET and POST), so admin POST routes are checked too
+app.use(checkUser)
 
 app.use('/', mainRouter); 
 

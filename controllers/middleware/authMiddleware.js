@@ -9,8 +9,7 @@ const authMiddleware = (req, res, next) => {
         console.log("error verifying token", err.message);
         res.redirect("/register");
       } else {
-        
-
+        res.locals.userId = decoded.id; // used by the profile and password routes
         next();
       }
     });

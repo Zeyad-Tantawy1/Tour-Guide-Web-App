@@ -1,10 +1,7 @@
 const mongoose = require("mongoose");
-const package = require('./packages')
-const User = require("./users");
-
 const commentSchema = new mongoose.Schema({
-    author: { type: Schema.Types.ObjectId, ref: User._id },
-    package: package,
+    author: { type: mongoose.Schema.Types.ObjectId, ref: "user" },
+    package: { type: mongoose.Schema.Types.ObjectId, ref: "package" },
     content: {
       type: String,
       required: true,

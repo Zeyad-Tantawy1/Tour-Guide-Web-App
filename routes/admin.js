@@ -9,21 +9,18 @@ adminRouter.use(bodyParser.urlencoded({ extended: true }));
 
 
 
-adminRouter.post("/addpkg_post", Packagecontrol.addpkg_post);
-
 //adminRouter.delete("/deletepkg", Packagecontrol.deletepkg_post);
 
 
 //middleware to check if user is admin
 adminRouter.use((req, res, next) => {
-  if(!res.locals.user)
-    res.redirect("/register");
+  if (!res.locals.user) return res.redirect("/register");
+  if (res.locals.user.category === "Admin") return next();
+  return res.redirect("/");
+});
 
-if( typeof res.locals.user != "undefined" && res.locals.user.category === "Admin"){
-  next();
-}else{
-  res.redirect("/");
-}});
+// only reachable by admins (registered after the check above)
+adminRouter.post("/addpkg_post", Packagecontrol.addpkg_post);
  
 adminRouter.get("/", (req, res) => {
   res.render("./adminstuff/1admin", { title: "Admin Panel" });

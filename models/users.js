@@ -75,6 +75,8 @@ const userSchema = new mongoose.Schema({
 
 //hashing password bcrypt
 userSchema.pre("save", async function (next) {
+  // hash only when the password is new or changed, not on every save
+  if (!this.isModified("password")) return next();
   const salt = await bcrypt.genSalt();
   this.password = await bcrypt.hash(this.password, salt);
   next();

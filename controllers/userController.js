@@ -12,34 +12,52 @@ exports.getProfile = async (req, res) => {
 };
 
 
-//post request to update user
+// POST /profile-route: update name, email and (optionally) password of the logged-in user
 exports.postEditUser = async (req, res) => {
-  const {fullname,email,birthday,password} = req.body;
-try{
-  const {_id} = req.cookies.userLogin;
-  if(_id){
-  jwt.verify(_id, process.env.JWT_SECRET, async (err, decoded) => {
-  if(err){
-  console.log(err);
-  res.status(500).json({error:err})}
-  else{
+  const { fullname, email, password } = req.body;
+  const errors = { fullname: '', email: '', password: '' };
+  try {
+    const user = await User.findById(res.locals.userId);
+    if (!user) {
+      errors.email = 'User not found';
+      return res.status(404).json({ errors });
+    }
+    if (fullname) user.fullname = fullname;
+    if (email) user.email = email;
+    if (password) user.password = password; // hashed by the pre-save hook
+    await user.save();
+    res.json({ success: true });
+  } catch (err) {
+    if (err.code === 11000) errors.email = 'Email already taken';
+    else if (err.errors) Object.values(err.errors).forEach((e) => { if (e.path in errors) errors[e.path] = e.message; });
+    else errors.email = 'Could not update the profile';
+    res.status(400).json({ errors });
+  }
+};
 
+// POST /changePass: check the current password, then save the new one
+exports.postChangePassword = async (req, res) => {
+  const { currentPassword, newPassword } = req.body;
+  const errors = { currentPassword: '', newPassword: '', confirmPassword: '' };
+  try {
+    const user = await User.findById(res.locals.userId);
+    if (!user || !(await bcrypt.compare(currentPassword || '', user.password))) {
+      errors.currentPassword = 'Current password is incorrect';
+      return res.status(400).json({ errors });
+    }
+    if (!newPassword || newPassword.length < 6) {
+      errors.newPassword = 'Minimum password length is 6 characters';
+      return res.status(400).json({ errors });
+    }
+    user.password = newPassword; // hashed by the pre-save hook
+    await user.save();
+    res.json({ success: true });
+  } catch (err) {
+    errors.newPassword = 'Could not change the password';
+    res.status(500).json({ errors });
+  }
+};
 
-
-
-
-    
-const myUser = await User.findByIdAndUpdate(decoded.id, {fullname,email,birthday,password});
-  
-}}
-  
-
-)}}catch(err){
-  res.status(400).json({error:err})
-}
-
-
-}
  exports.getAllUser=async(req, res) =>{
     try {
       let Users = await userModel

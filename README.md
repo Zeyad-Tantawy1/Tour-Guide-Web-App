@@ -62,4 +62,4 @@ Node.js · Express · MongoDB · Mongoose · EJS · bcrypt · JSON Web Tokens ·
 ---
 
 Team project at **Misr International University** · Zeyad Tantawy ·
-[LinkedIn](https://www.linkedin.com/in/zeyad-tantawy-6a5859314/) · [GitHub](https://github.com/Zeyad-Tantawy1)
+[LinkedIn](https://www.linkedin.com/in/zeyad-tantawy/) · [GitHub](https://github.com/Zeyad-Tantawy1)
